@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /cv/
+Disallow: /images/og-image.html
 
 Sitemap: https://joaommmelo.github.io/sitemap.xml
