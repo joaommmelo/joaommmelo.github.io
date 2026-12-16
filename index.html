@@ -648,7 +648,6 @@
                 font-size: var(--fs-body);
             }
 
-            .edu,
             .langs {
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -666,20 +665,6 @@
             .langs dd {
                 margin-top: 4px;
                 font-size: var(--fs-small);
-            }
-            .edu > div {
-                padding: 20px 0 24px;
-                border-top: 1px solid var(--line);
-            }
-            .edu h3 {
-                margin-top: 6px;
-                font-size: var(--fs-body);
-                line-height: 1.4;
-            }
-            .edu p {
-                margin-top: 4px;
-                font-size: var(--fs-small);
-                line-height: 1.55;
             }
 
             .contact {
@@ -874,7 +859,6 @@
                     row-gap: 6px;
                     padding: 28px 0;
                 }
-                .edu,
                 .langs {
                     grid-template-columns: minmax(0, 1fr);
                 }
@@ -1207,23 +1191,32 @@
                     <div class="sec-head">
                         <h2 id="education-title">Education</h2>
                     </div>
-                    <div class="edu">
-                        <div>
-                            <span class="mono">2011 – 2012</span>
-                            <h3>MSc, Information and Telecommunications Technologies</h3>
-                            <p>Technical University of Cartagena, Spain. Final grade 9/10, thesis 10/10.</p>
-                        </div>
-                        <div>
-                            <span class="mono">2010 – 2011</span>
-                            <h3>Erasmus exchange, Electrical and Computer Engineering</h3>
-                            <p>Tampere University of Technology, Finland.</p>
-                        </div>
-                        <div>
-                            <span class="mono">2006 – 2010</span>
-                            <h3>BSc, Electrical and Computer Engineering</h3>
-                            <p>Universidade Nova de Lisboa, Portugal.</p>
-                        </div>
-                    </div>
+                    <ol class="roles">
+                        <li>
+                            <p class="when mono"><time datetime="2011">2011</time> – <time datetime="2012">2012</time></p>
+                            <div>
+                                <h3>MSc in Information and Telecommunications Technologies</h3>
+                                <p class="org">Technical University of Cartagena, Spain</p>
+                                <p class="desc">Final grade: <b>9/10</b>. Master’s thesis (<b>10/10</b>): Developed Linux applications in C++ and Java for autonomous mobile robot navigation.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="when mono"><time datetime="2010">2010</time> – <time datetime="2011">2011</time></p>
+                            <div>
+                                <h3>Erasmus Exchange · Electrical and Computer Engineering</h3>
+                                <p class="org">Tampere University of Technology, Finland</p>
+                                <p class="desc">Completed coursework in object-oriented programming, signal processing, control systems and telecommunications.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="when mono"><time datetime="2006">2006</time> – <time datetime="2010">2010</time></p>
+                            <div>
+                                <h3>Bachelor’s Degree in Electrical and Computer Engineering</h3>
+                                <p class="org">Universidade Nova de Lisboa, Portugal</p>
+                                <p class="desc">Completed the first cycle of the Integrated Master’s programme with a final grade of <b>14/20</b>.</p>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
             </section>
 
