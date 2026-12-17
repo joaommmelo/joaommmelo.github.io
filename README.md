@@ -3,7 +3,7 @@
 > Technical Product Owner leading product strategy and technical direction for Aptoide Connect, a global B2B platform used by over 100,000 developers.
 
 A single-page personal portfolio, published with **GitHub Pages** at
-**[joaommmelo.github.io](https://joaommmelo.github.io/)**. Plain HTML and CSS, no JavaScript, no build step.
+**[joaommmelo.github.io](https://joaommmelo.github.io/)**. Plain HTML and CSS, plus one small inline script that runs the Expertise diagram; no build step.
 
 ## Files
 

@@ -398,20 +398,25 @@
 
             #expertise {
                 margin-top: var(--sec);
-                padding: 88px 0 96px;
+                padding: 88px 0 64px;
                 background: var(--surface);
             }
             #expertise .sec-head {
-                margin-bottom: 40px;
+                margin-bottom: 24px;
             }
             .cycle {
                 display: grid;
                 grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-                column-gap: var(--gap);
+                grid-template-areas:
+                    "map panels"
+                    "hint panels";
+                column-gap: 40px;
                 align-items: center;
             }
             .cycle-map {
-                --k: calc(100cqw / 560);
+                grid-area: map;
+                align-self: end;
+                --k: calc(100cqw / 536);
                 position: relative;
                 container-type: inline-size;
                 aspect-ratio: 560 / 430;
@@ -443,12 +448,22 @@
                 opacity: 0;
             }
             .stage {
+                --n: 0;
                 position: absolute;
                 left: calc(50% + var(--dx) * var(--k));
                 top: calc(50% + var(--dy) * var(--k));
                 translate: -50% -50%;
                 cursor: pointer;
                 -webkit-tap-highlight-color: transparent;
+            }
+            .stage::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border: 1px solid var(--accent);
+                border-radius: 50%;
+                opacity: 0;
+                pointer-events: none;
             }
             .stage input {
                 position: absolute;
@@ -531,7 +546,80 @@
             .cycle-hint {
                 display: none;
             }
+            .cycle-label {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                translate: -50% -50%;
+                font-family: var(--mono);
+                line-height: 1.4;
+                text-align: center;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+            .cycle-label .cl-title {
+                display: block;
+                font-size: var(--fs-meta);
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: var(--accent);
+            }
+            .cycle-label .cl-sub {
+                display: block;
+                margin-top: 4px;
+                font-size: 12px;
+                color: var(--muted);
+            }
+            .cycle-hint {
+                position: relative;
+                grid-area: hint;
+                align-self: start;
+                margin-top: -20px;
+                text-align: center;
+            }
+            .cycle-pause {
+                display: none;
+                flex: none;
+                place-items: center;
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                border: 1px solid var(--line-2);
+                border-radius: 50%;
+                background: none;
+                color: var(--muted);
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .cycle-pause svg {
+                width: 12px;
+                height: 12px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .cycle-pause .i-play {
+                display: none;
+                fill: currentColor;
+                stroke-width: 1.2;
+            }
+            .cycle-pause:hover {
+                border-color: var(--accent);
+                color: var(--ink);
+            }
+            .cycle-pause:focus-visible {
+                border-radius: 50%;
+            }
+            .is-paused .cycle-pause .i-pause {
+                display: none;
+            }
+            .is-paused .cycle-pause .i-play {
+                display: inline;
+            }
             .cycle-panels {
+                grid-area: panels;
                 display: grid;
                 row-gap: 48px;
             }
@@ -582,7 +670,6 @@
                         position: absolute;
                         left: 50%;
                         top: 50%;
-                        display: grid;
                         width: calc(180 * var(--k));
                         translate: -50% -50%;
                         text-align: center;
@@ -593,18 +680,6 @@
                         align-self: center;
                         visibility: hidden;
                         opacity: 0;
-                    }
-                    .cycle-centre .c-n {
-                        display: block;
-                        font-family: var(--mono);
-                        font-size: 44px;
-                        line-height: 1;
-                        letter-spacing: -0.04em;
-                        color: var(--accent);
-                    }
-                    .cycle-centre .c-t {
-                        display: none;
-                        margin-top: 10px;
                         font-size: var(--fs-small);
                         font-weight: 600;
                         line-height: 1.3;
@@ -612,6 +687,12 @@
                     }
                     .cycle-panels {
                         row-gap: 0;
+                    }
+                    .cycle-hint {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 12px;
                     }
                     .stage-panel {
                         grid-area: 1 / 1;
@@ -731,13 +812,8 @@
                     }
 
                     @media (max-width: 720px) {
-                        .cycle-centre .c-t {
-                            display: block;
-                        }
-                        .cycle-hint {
-                            display: block;
-                            margin: -12px 0 20px;
-                            text-align: center;
+                        .cycle-centre {
+                            display: grid;
                         }
                         .stage-panel .n,
                         .stage-panel h3 {
@@ -778,10 +854,32 @@
                             --draw: arc-draw;
                             --draw-head: arc-head;
                         }
-                        .cycle-ring .orbit {
+                        .has-cycle .cycle-ring .orbit {
                             transform-box: view-box;
                             transform-origin: 0 0;
                             animation: orbit 40s linear infinite;
+                        }
+                        .has-cycle .stage::before {
+                            animation: arrival 40s linear infinite;
+                            animation-delay: calc(var(--n) * 8s);
+                        }
+                        .has-cycle .cycle-pause {
+                            display: grid;
+                        }
+                        .is-held .stage::before {
+                            visibility: hidden;
+                        }
+                        .s2 {
+                            --n: 1;
+                        }
+                        .s3 {
+                            --n: 2;
+                        }
+                        .s4 {
+                            --n: 3;
+                        }
+                        .s5 {
+                            --n: 4;
                         }
                     }
                     @media (hover: hover) {
@@ -1060,7 +1158,13 @@
                 }
                 .cycle {
                     grid-template-columns: minmax(0, 1fr);
-                    row-gap: 48px;
+                    grid-template-areas:
+                        "map"
+                        "hint"
+                        "panels";
+                }
+                .cycle-hint {
+                    margin: -16px 0 40px;
                 }
                 .cycle-map {
                     width: 100%;
@@ -1146,6 +1250,9 @@
                 .cycle {
                     row-gap: 8px;
                 }
+                .cycle-hint {
+                    margin: -12px 0 20px;
+                }
                 .cycle-map {
                     --k: calc(100cqw / 340);
                     aspect-ratio: 1;
@@ -1157,6 +1264,9 @@
                     overflow: hidden;
                     clip-path: inset(50%);
                     white-space: nowrap;
+                }
+                .cycle-label {
+                    display: none;
                 }
                 .case + .case {
                     margin-top: 72px;
@@ -1268,6 +1378,17 @@
                     stroke-dashoffset: 0;
                 }
             }
+            @keyframes arrival {
+                0% {
+                    opacity: 0.7;
+                    scale: 1;
+                }
+                1.25%,
+                100% {
+                    opacity: 0;
+                    scale: 1.55;
+                }
+            }
             @keyframes arc-head {
                 0%,
                 70% {
@@ -1347,6 +1468,7 @@
                                 <g class="arc a5 loop"><path class="line" pathLength="100" d="M-120.63,-71.06 A140 140 0 0 1 -30.3,-136.68" /><path class="head" d="M-38.11,-139.56 L-30.3,-136.68 L-36.16,-130.77" /></g>
                                 <g class="orbit"><circle cx="0" cy="-140" r="3" /></g>
                             </svg>
+                            <p class="cycle-label" aria-hidden="true"><span class="cl-title">Product cycle</span><span class="cl-sub">Continuous evolution</span></p>
                             <label class="stage s1" style="--dx: 0; --dy: -140">
                                 <input type="radio" name="stage" value="1" checked />
                                 <span class="dot" aria-hidden="true">01</span>
@@ -1373,14 +1495,19 @@
                                 <span class="name">Measure and improve</span>
                             </label>
                             <div class="cycle-centre" aria-hidden="true">
-                                <p class="c1"><span class="c-n">01</span><span class="c-t">Understand the problem</span></p>
-                                <p class="c2"><span class="c-n">02</span><span class="c-t">Set the direction</span></p>
-                                <p class="c3"><span class="c-n">03</span><span class="c-t">Shape the solution</span></p>
-                                <p class="c4"><span class="c-n">04</span><span class="c-t">Build and validate</span></p>
-                                <p class="c5"><span class="c-n">05</span><span class="c-t">Measure and improve</span></p>
+                                <p class="c1">Understand the problem</p>
+                                <p class="c2">Set the direction</p>
+                                <p class="c3">Shape the solution</p>
+                                <p class="c4">Build and validate</p>
+                                <p class="c5">Measure and improve</p>
                             </div>
                         </div>
-                        <p class="cycle-hint mono">Select a stage to explore.</p>
+                        <div class="cycle-hint">
+                            <p class="mono">Select a stage to explore.</p>
+                            <button type="button" class="cycle-pause" aria-label="Pause diagram animation">
+                                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9" /><path class="i-play" d="M5 3.2 12.5 8 5 12.8z" /></svg>
+                            </button>
+                        </div>
                         <div class="cycle-panels">
                             <div class="stage-panel p1">
                                 <p class="n mono" aria-hidden="true">01</p>
@@ -1711,5 +1838,101 @@
                 </div>
             </div>
         </footer>
+        <script>
+            (() => {
+                const cycle = document.querySelector(".cycle");
+                if (!cycle) return;
+
+                const STAGE_MS = 8000;
+                const map = cycle.querySelector(".cycle-map");
+                const radios = [...cycle.querySelectorAll('input[name="stage"]')];
+                const toggle = cycle.querySelector(".cycle-pause");
+                const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+                const loopMs = STAGE_MS * radios.length;
+                const holds = new Set();
+                let pausedByUser = false;
+                let timeline = [];
+                let frame = 0;
+
+                // The orbit animation is the single clock: the active stage is always read from its currentTime.
+                const stageAt = (ms) => Math.floor((((ms % loopMs) + loopMs) % loopMs) / STAGE_MS);
+                const orbit = () => timeline.find((animation) => animation.animationName === "orbit");
+
+                function followOrbit() {
+                    const radio = radios[stageAt(orbit().currentTime)];
+                    if (!radio.checked) radio.checked = true;
+                    frame = requestAnimationFrame(followOrbit);
+                }
+
+                function apply() {
+                    const running = timeline.length > 0 && !pausedByUser && holds.size === 0;
+                    cancelAnimationFrame(frame);
+                    timeline.forEach((animation) => (running ? animation.play() : animation.pause()));
+                    cycle.classList.toggle("is-held", !running);
+                    cycle.classList.toggle("is-paused", pausedByUser);
+                    toggle.setAttribute("aria-label", pausedByUser ? "Resume diagram animation" : "Pause diagram animation");
+                    if (running) frame = requestAnimationFrame(followOrbit);
+                }
+
+                function seekToStage(index) {
+                    timeline.forEach((animation) => (animation.currentTime = index * STAGE_MS));
+                }
+
+                function hold(reason) {
+                    holds.add(reason);
+                    apply();
+                }
+
+                function release(reason) {
+                    holds.delete(reason);
+                    apply();
+                }
+
+                function connect() {
+                    cycle.classList.add("has-cycle");
+                    timeline = document
+                        .getAnimations()
+                        .filter((animation) => ["orbit", "arrival"].includes(animation.animationName) && cycle.contains(animation.effect.target));
+                    seekToStage(radios.findIndex((radio) => radio.checked));
+                    apply();
+                }
+
+                function selectStage(index) {
+                    if (timeline.length === 0) return;
+                    seekToStage(index);
+                    pausedByUser = true;
+                    apply();
+                }
+
+                radios.forEach((radio, index) => {
+                    radio.addEventListener("click", () => selectStage(index));
+                    radio.addEventListener("change", () => selectStage(index));
+                });
+
+                toggle.addEventListener("click", () => {
+                    pausedByUser = !pausedByUser;
+                    apply();
+                });
+
+                cycle.querySelectorAll(".stage").forEach((stage) =>
+                    stage.addEventListener("pointerenter", (event) => {
+                        if (event.pointerType === "mouse") hold("hover");
+                    }),
+                );
+                map.addEventListener("pointerleave", (event) => {
+                    if (event.pointerType === "mouse") release("hover");
+                });
+                map.addEventListener("focusin", (event) => {
+                    if (event.target.matches(":focus-visible")) hold("focus");
+                });
+                map.addEventListener("focusout", (event) => {
+                    if (!map.contains(event.relatedTarget)) release("focus");
+                });
+                document.addEventListener("visibilitychange", () => (document.hidden ? hold("hidden") : release("hidden")));
+                reducedMotion.addEventListener("change", connect);
+
+                connect();
+            })();
+        </script>
     </body>
 </html>
