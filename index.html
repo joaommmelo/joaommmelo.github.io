@@ -1014,13 +1014,8 @@
 
             .pricing-modernisation {
                 margin-top: 56px;
-                display: grid;
-                grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-                column-gap: var(--gap);
-                align-items: start;
             }
             .pricing-modernisation-label {
-                grid-column: 1 / -1;
                 color: var(--brass-ink);
             }
             .pricing-modernisation h4 {
@@ -1034,10 +1029,12 @@
             }
 
             .pricing-approach {
-                margin-top: 10px;
+                margin-top: 24px;
+            }
+            .pricing-approach h5 {
+                margin-bottom: 12px;
             }
             .pricing-outcomes {
-                grid-column: 1 / -1;
                 margin-top: 40px;
                 padding: 28px 28px 32px;
                 background: var(--surface);
@@ -1213,12 +1210,6 @@
                 .split {
                     grid-template-columns: minmax(0, 1fr);
                     row-gap: 32px;
-                }
-                .pricing-modernisation {
-                    grid-template-columns: minmax(0, 1fr);
-                }
-                .pricing-approach {
-                    margin-top: 16px;
                 }
                 .pricing-outcomes-grid {
                     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1500,7 +1491,7 @@
 
         <nav class="nav" aria-label="Primary">
             <div class="wrap">
-                <a href="#expertise">Expertise</a>
+                <a href="#expertise">How I work</a>
                 <a href="#work">Work</a>
                 <a href="#experience">Experience</a>
                 <a href="#contact">Contact</a>
@@ -1751,6 +1742,7 @@
                             <p class="mono pricing-modernisation-label">Service modernisation</p>
                             <h4 id="modernisation-title">Modernising the service without disrupting production</h4>
                             <div class="pricing-approach">
+                                <h5 class="mono">The approach</h5>
                                 <p>
                                     More recently, I led the modernisation of the pricing service, originally built by another team using a legacy technology stack.
                                 </p>
