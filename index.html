@@ -1012,6 +1012,64 @@
                 color: var(--muted);
             }
 
+            .pricing-modernisation {
+                margin-top: 56px;
+                display: grid;
+                grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+                column-gap: var(--gap);
+                align-items: start;
+            }
+            .pricing-modernisation-label {
+                grid-column: 1 / -1;
+                color: var(--brass-ink);
+            }
+            .pricing-modernisation h4 {
+                margin-top: 10px;
+                font-size: var(--fs-sub);
+                letter-spacing: -0.02em;
+                line-height: 1.2;
+            }
+            .pricing-modernisation h5 {
+                font-weight: 400;
+            }
+
+            .pricing-approach {
+                margin-top: 10px;
+            }
+            .pricing-outcomes {
+                grid-column: 1 / -1;
+                margin-top: 40px;
+                padding: 28px 28px 32px;
+                background: var(--surface);
+            }
+            .pricing-outcomes-grid {
+                margin-top: 20px;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                column-gap: 48px;
+            }
+            .pricing-outcomes-grid > div {
+                position: relative;
+            }
+            .pricing-outcomes-grid > div + div::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: -24px;
+                border-left: 1px solid var(--line-2);
+            }
+            .pricing-outcomes dt {
+                font-weight: 500;
+                color: var(--ink);
+            }
+            .pricing-outcomes dd {
+                margin-top: 6px;
+                font-size: var(--fs-small);
+                line-height: 1.5;
+                color: var(--muted);
+            }
+
             .inits {
                 margin-top: 48px;
                 display: grid;
@@ -1156,6 +1214,23 @@
                     grid-template-columns: minmax(0, 1fr);
                     row-gap: 32px;
                 }
+                .pricing-modernisation {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                .pricing-approach {
+                    margin-top: 16px;
+                }
+                .pricing-outcomes-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+                .pricing-outcomes-grid > div:nth-child(n + 3) {
+                    margin-top: 20px;
+                    padding-top: 20px;
+                    border-top: 1px solid var(--line-2);
+                }
+                .pricing-outcomes-grid > div:nth-child(odd)::before {
+                    content: none;
+                }
                 .cycle {
                     grid-template-columns: minmax(0, 1fr);
                     grid-template-areas:
@@ -1281,8 +1356,20 @@
                 .inits {
                     row-gap: 32px;
                 }
-                .kpis {
+                .kpis,
+                .pricing-outcomes {
                     padding: 24px 20px 20px;
+                }
+                .pricing-outcomes-grid {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                .pricing-outcomes-grid > div + div {
+                    margin-top: 20px;
+                    padding-top: 20px;
+                    border-top: 1px solid var(--line-2);
+                }
+                .pricing-outcomes-grid > div + div::before {
+                    content: none;
                 }
                 .kpi-group {
                     margin-top: 20px;
@@ -1430,16 +1517,16 @@
                     </div>
                     <div class="hero-text">
                         <p class="lead">
-                            I lead product strategy and technical direction for <b>Aptoide Connect</b>, a global B2B platform enabling over 100,000 developers to
-                            distribute and monetise apps across alternative mobile app stores.
+                            I lead product strategy and technical direction for <b>Aptoide Connect</b>, a global B2B platform used by over 100,000 developers to
+                            distribute and monetise apps across 10+ partner stores.
                         </p>
                         <p>
-                            I joined Aptoide in 2018 as a software engineer, helping build Connect from its early days before stepping into technical leadership and
-                            full product ownership.
+                            I joined Aptoide as a software engineer in 2018 and have been involved in building and evolving Connect ever since. Today, I work across
+                            product and engineering, setting priorities and working through the architecture, APIs and integrations behind the platform.
                         </p>
                         <p>
-                            Today, I work across product and engineering, shaping the roadmap, guiding technical decisions and helping the team turn complex business
-                            needs into real solutions, using AI to move from an idea to a working product much faster.
+                            I also use AI tools and agents hands-on, both in the products we build and in the way we build them, from exploring solutions to
+                            implementation and validation.
                         </p>
                     </div>
                     <div class="actions">
@@ -1456,7 +1543,7 @@
             <section class="sec" id="expertise" aria-labelledby="expertise-title">
                 <div class="wrap">
                     <div class="sec-head">
-                        <h2 id="expertise-title">Expertise</h2>
+                        <h2 id="expertise-title">How I work</h2>
                     </div>
                     <div class="cycle">
                         <div class="cycle-map" role="radiogroup" aria-label="Stages">
@@ -1477,7 +1564,7 @@
                             <label class="stage s2" style="--dx: 133.15; --dy: -43.26">
                                 <input type="radio" name="stage" value="2" />
                                 <span class="dot" aria-hidden="true">02</span>
-                                <span class="name">Set the direction</span>
+                                <span class="name">Set product direction</span>
                             </label>
                             <label class="stage s3" style="--dx: 82.29; --dy: 113.26">
                                 <input type="radio" name="stage" value="3" />
@@ -1496,7 +1583,7 @@
                             </label>
                             <div class="cycle-centre" aria-hidden="true">
                                 <p class="c1">Understand the problem</p>
-                                <p class="c2">Set the direction</p>
+                                <p class="c2">Set product direction</p>
                                 <p class="c3">Shape the solution</p>
                                 <p class="c4">Build and validate</p>
                                 <p class="c5">Measure and improve</p>
@@ -1512,8 +1599,8 @@
                             <div class="stage-panel p1">
                                 <p class="n mono" aria-hidden="true">01</p>
                                 <h3>Understand the problem</h3>
-                                <p class="desc">A feature request is a starting point, not necessarily the problem. I look at who is affected, why it matters, what the business needs and what developers, partners and platform data are telling us.</p>
-                                <h4 class="mono">Skills</h4>
+                                <p class="desc">I start by understanding who has the problem, why it matters and what needs to change. I look at business goals, developer and partner needs, and what platform data is telling us.</p>
+                                <h4 class="mono">Expertise</h4>
                                 <ul class="skills">
                                     <li>Business context</li>
                                     <li>Developer needs</li>
@@ -1523,44 +1610,45 @@
                             </div>
                             <div class="stage-panel p2">
                                 <p class="n mono" aria-hidden="true">02</p>
-                                <h3>Set the direction</h3>
-                                <p class="desc">I turn that understanding into product priorities and a roadmap, balancing business opportunities, user needs and technical constraints.</p>
-                                <h4 class="mono">Skills</h4>
+                                <h3>Set product direction</h3>
+                                <p class="desc">I turn that understanding into product priorities and a roadmap, balancing business value, developer needs and technical constraints. When it helps explore an idea or test an assumption, I also use AI to quickly build simple prototypes and make concepts easier to evaluate before committing to implementation.</p>
+                                <h4 class="mono">Expertise</h4>
                                 <ul class="skills">
                                     <li>Product strategy</li>
                                     <li>Roadmap</li>
                                     <li>Prioritisation</li>
-                                    <li>Monetisation</li>
+                                    <li>Business impact</li>
                                 </ul>
                             </div>
                             <div class="stage-panel p3">
                                 <p class="n mono" aria-hidden="true">03</p>
                                 <h3>Shape the solution</h3>
-                                <p class="desc">I work closely with engineering from the start, making sure architecture, APIs, integrations and technical trade-offs are part of product decisions, not something to resolve after the scope is defined.</p>
-                                <h4 class="mono">Skills</h4>
+                                <p class="desc">I work through solutions with engineering, including architecture, APIs, integrations and technical trade-offs. I want these decisions to be part of product thinking from the start, not left until implementation.</p>
+                                <h4 class="mono">Expertise</h4>
                                 <ul class="skills">
                                     <li>Platform architecture</li>
-                                    <li>APIs</li>
-                                    <li>Integrations</li>
+                                    <li>APIs &amp; integrations</li>
                                     <li>Technical decisions</li>
+                                    <li>Shared capabilities</li>
                                 </ul>
                             </div>
                             <div class="stage-panel p4">
                                 <p class="n mono" aria-hidden="true">04</p>
                                 <h3>Build and validate</h3>
-                                <p class="desc">I combine my engineering background with AI tools and agents to explore solutions, automate repetitive work and turn ideas into working software. This helps validate assumptions early and move from decisions to implementation faster.</p>
-                                <h4 class="mono">Skills</h4>
+                                <p class="desc">I stay close to implementation, using my engineering background and AI tools and agents to explore solutions, accelerate development and validate that the result does what we expect.</p>
+                                <h4 class="mono">Expertise</h4>
                                 <ul class="skills">
                                     <li>Engineering collaboration</li>
                                     <li>AI tools &amp; agents</li>
+                                    <li>Implementation</li>
                                     <li>Validation</li>
                                 </ul>
                             </div>
                             <div class="stage-panel p5">
                                 <p class="n mono" aria-hidden="true">05</p>
                                 <h3>Measure and improve</h3>
-                                <p class="desc">After release, I look at usage, business metrics and how services behave in production to spot what needs fixing, improving or scaling next.</p>
-                                <h4 class="mono">Skills</h4>
+                                <p class="desc">I follow how features and services perform after release, looking at usage, business metrics and production behaviour to decide what needs attention next.</p>
+                                <h4 class="mono">Expertise</h4>
                                 <ul class="skills">
                                     <li>Product analytics</li>
                                     <li>Business metrics</li>
@@ -1577,7 +1665,7 @@
                 <div class="wrap">
                     <div class="sec-head">
                         <h2 id="work-title">Product &amp; platform work</h2>
-                        <p>Examples of turning business and developer needs into products, platform capabilities and AI-powered tools.</p>
+                        <p>A few examples of the products, platform capabilities and AI initiatives I’ve worked on at Aptoide.</p>
                     </div>
 
                     <article class="case" aria-labelledby="case-1">
@@ -1593,13 +1681,16 @@
                         <div class="split">
                             <div>
                                 <p>
-                                    I’ve been Technical Product Owner since 2021, leading the <b>product and technical direction</b> as the platform expanded across
+                                    I’ve been Technical Product Owner since 2021, leading the <b>product and technical direction</b> as Connect expanded across
                                     Android and iOS.
                                 </p>
                                 <p>
-                                    My priorities are shaped by business needs and opportunities, competitor activity and industry trends, as well as platform usage,
-                                    service metrics and feedback from developers and partners. I also look for recurring needs that can be addressed through
-                                    <b>shared platform capabilities</b> rather than one-off solutions for individual partners.
+                                    My work spans the platform’s main areas, from app publishing and distribution to monetisation, analytics and payouts. I work with
+                                    engineering, design, operations and partners to set priorities and decide how new requirements should fit into the wider platform.
+                                </p>
+                                <p>
+                                    As the platform grows, I look for recurring needs that can be handled through <b>shared capabilities</b> instead of building one-off
+                                    solutions for individual partners.
                                 </p>
                             </div>
                             <figure class="shot">
@@ -1626,14 +1717,13 @@
                         <div class="split pricing">
                             <div>
                                 <p>
-                                    I lead the product and technical direction of Aptoide’s <b>pricing service</b>, used for both B2B and B2C. It allows developers to set and
-                                    manage prices for their apps’ in-app products, while ensuring users see the right price at checkout based on their country, currency and
-                                    applicable taxes.
+                                    I lead the product and technical direction of Aptoide’s <b>pricing service</b>, which supports both B2B and B2C use cases. It allows
+                                    developers to configure and manage prices for in-app products, while ensuring users see the right price at checkout based on their
+                                    country, currency and applicable taxes.
                                 </p>
                                 <p>
-                                    The tricky part is bringing together rules from different areas, including finance and tax regulations, which often vary from market to
-                                    market. I’ve focused on building <b>shared capabilities</b> rather than adding separate solutions for every new market or requirement,
-                                    keeping the service easier to maintain and scale as it grows.
+                                    Pricing gets complicated across markets, with rules from finance, tax and local requirements all needing to work together. My focus has
+                                    been on building <b>shared capabilities</b> rather than adding one-off solutions for every new market or requirement.
                                 </p>
                             </div>
                             <section class="kpis" aria-labelledby="stats-title">
@@ -1657,6 +1747,40 @@
                                 </div>
                             </section>
                         </div>
+                        <section class="pricing-modernisation" aria-labelledby="modernisation-title">
+                            <p class="mono pricing-modernisation-label">Service modernisation</p>
+                            <h4 id="modernisation-title">Modernising the service without disrupting production</h4>
+                            <div class="pricing-approach">
+                                <p>
+                                    More recently, I led the modernisation of the pricing service, originally built by another team using a legacy technology stack.
+                                </p>
+                                <p>
+                                    I used AI coding agents to drive the migration to a more modern stack, with automated parity tests and validation against the original
+                                    implementation.
+                                </p>
+                            </div>
+                            <div class="pricing-outcomes">
+                                <h5 class="mono">The outcome</h5>
+                                <dl class="pricing-outcomes-grid">
+                                    <div>
+                                        <dt>Functional parity</dt>
+                                        <dd>Existing behaviour was preserved and validated against the original implementation.</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Zero downtime</dt>
+                                        <dd>The transition was completed without disrupting production.</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Performance &amp; security</dt>
+                                        <dd>Both were improved as part of the modernisation.</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Ready for what’s next</dt>
+                                        <dd>New features are already being built on top of the modernised service.</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </section>
                     </article>
 
                     <article class="case" aria-labelledby="case-3">
@@ -1665,29 +1789,28 @@
                             <h3 id="case-3">Driving Aptoide’s AI-first shift</h3>
                         </div>
                         <p class="case-lead">
-                            AI is now part of how we work at Aptoide, not just something we build into products. I’ve been helping drive that shift across product and
-                            engineering, leading initiatives that bring AI into the developer experience while changing how our team builds software.
+                            I’ve been helping bring AI into both Aptoide Connect and our internal workflows. The focus is on practical use cases: helping developers
+                            solve issues, making Connect capabilities available to AI assistants and improving the way we analyse, build and validate software.
                         </p>
                         <div class="inits">
                             <div>
                                 <h4>Connectoide</h4>
                                 <p>
-                                    An AI-powered support agent available across Aptoide Connect. It helps developers find answers in existing documentation and
-                                    troubleshoot issues. This has significantly reduced repetitive support requests and the workload on our support team, while helping
-                                    developers get faster answers and resolve issues more quickly without compromising support quality.
+                                    An AI-powered support agent available across Aptoide Connect. It uses existing documentation and support knowledge to help developers
+                                    find answers and troubleshoot common issues, reducing the need for support involvement on straightforward requests.
                                 </p>
                             </div>
                             <div>
                                 <h4>MCP Server</h4>
                                 <p>
-                                    Makes Connect capabilities available to AI assistants such as Claude, ChatGPT and Gemini, allowing developers to interact with their
-                                    accounts through existing platform authentication and access controls.
+                                    An MCP server that exposes Connect capabilities to AI assistants such as Claude, ChatGPT and Gemini. Developers can interact with
+                                    their accounts through Connect’s existing authentication and access controls.
                                 </p>
                             </div>
                         </div>
                         <p class="case-close">
-                            I led both initiatives, defining what they should do, how they should work and the safeguards they needed. Internally, AI tools and agents
-                            are now part of our daily workflows, automating repetitive work and improving analysis, problem-solving and software development.
+                            I’ve led both initiatives, from defining their scope and expected behaviour to working through their integration and safeguards. Internally,
+                            AI tools and agents are also part of our day-to-day work, from exploring ideas and prototyping to implementation and validation.
                         </p>
                     </article>
                 </div>
