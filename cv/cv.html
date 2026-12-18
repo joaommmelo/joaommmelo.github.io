@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>João Melo — CV</title>
+        <meta name="robots" content="noindex" />
+        <!-- Fonts: IBM Plex Mono from Google Fonts; IBM Plex Sans from static per-weight files (see @font-face below). -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+        <style>
+            /* IBM Plex Sans must be loaded as static weights, not from Google Fonts: Google serves it as a
+           variable font, which Chrome embeds in printed PDFs as Type 3 glyphs that break text extraction
+           (ATS parsers and copy-paste read "Tech nical Pro duct"). Static files embed as normal TrueType. */
+            @font-face {
+                font-family: "IBM Plex Sans";
+                font-weight: 400;
+                font-display: swap;
+                src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.8/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+            }
+            @font-face {
+                font-family: "IBM Plex Sans";
+                font-weight: 500;
+                font-display: swap;
+                src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.8/files/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+            }
+            @font-face {
+                font-family: "IBM Plex Sans";
+                font-weight: 600;
+                font-display: swap;
+                src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.8/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+            }
+            @font-face {
+                font-family: "IBM Plex Sans";
+                font-weight: 700;
+                font-display: swap;
+                src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.8/files/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+            }
+
+            :root {
+                --paper: #f4f2eb;
+                --surface: #fbfaf6;
+                --panel: #e7e5dc;
+                --ink: #252923;
+                --slate: #444a43;
+                --muted: #656a61;
+                --faint: #9a9e94;
+                --line: #d8d6cc;
+                --line-2: #d3d0c4;
+
+                --accent: #536b54;
+                --accent-ink: #536b54;
+                --accent-soft: #e3e7dd;
+                --accent-line: rgba(83, 107, 84, 0.38);
+
+                --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+                --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+
+                --t-micro: 9.5px;
+                --t-meta: 11px;
+                --t-sm: 12.5px;
+                --t-body: 13.5px;
+                --t-lg: 15.5px;
+                --t-h4: 16px;
+                --t-mega: 40px;
+
+                --sh-card: 0 1px 2px rgba(37, 41, 35, 0.04), 0 8px 22px -16px rgba(37, 41, 35, 0.16);
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html {
+                -webkit-text-size-adjust: 100%;
+            }
+            body {
+                background: #e7e5dc;
+                color: var(--ink);
+                font-family: var(--sans);
+                font-size: var(--t-body);
+                line-height: 1.5;
+                -webkit-font-smoothing: antialiased;
+                text-rendering: optimizeLegibility;
+                padding: 26px 14px;
+            }
+            ::selection {
+                background: var(--accent-soft);
+                color: var(--accent-ink);
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .page {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0 auto 22px;
+                padding: 15mm 16mm;
+                background: var(--paper);
+                box-shadow: 0 4px 30px rgba(37, 41, 35, 0.16);
+            }
+            .page:last-child {
+                margin-bottom: 0;
+            }
+            .wrap {
+                width: 100%;
+            }
+
+            .hero {
+                padding-bottom: 16px;
+                border-bottom: 1px solid var(--line);
+                margin-bottom: 15px;
+            }
+            .name {
+                font-size: var(--t-mega);
+                font-weight: 700;
+                line-height: 1;
+                letter-spacing: -0.035em;
+                color: var(--ink);
+            }
+            .role-line {
+                margin-top: 10px;
+                font-size: var(--t-h4);
+                font-weight: 600;
+                color: var(--slate);
+                letter-spacing: -0.012em;
+            }
+            .role-line b {
+                color: var(--accent-ink);
+                font-weight: 600;
+            }
+            .hero-meta {
+                margin-top: 13px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 16px;
+                font-family: var(--mono);
+                font-size: var(--t-meta);
+                color: var(--muted);
+            }
+            .hero-meta span,
+            .hero-meta a {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                color: var(--muted);
+                transition: color 0.15s ease;
+            }
+            .hero-meta a {
+                color: var(--accent-ink);
+            }
+            .hero-meta a:hover {
+                color: var(--accent);
+            }
+            .hero-meta svg {
+                width: 13px;
+                height: 13px;
+                stroke: var(--accent);
+                fill: none;
+                stroke-width: 1.7;
+                flex: none;
+            }
+
+            .sec {
+                padding: 11px 0;
+                border-bottom: 1px solid var(--line);
+            }
+            .sec:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .sec-label {
+                display: flex;
+                align-items: baseline;
+                gap: 10px;
+                font-family: var(--mono);
+                font-size: var(--t-meta);
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: var(--slate);
+                padding-bottom: 9px;
+                margin-bottom: 14px;
+                border-bottom: 1px solid var(--line);
+            }
+            .sec-label .cont {
+                text-transform: none;
+                letter-spacing: 0;
+                color: var(--faint);
+                font-weight: 400;
+            }
+            .sec-body {
+                min-width: 0;
+            }
+
+            .lead {
+                font-size: var(--t-lg);
+                line-height: 1.45;
+                color: var(--ink);
+                font-weight: 400;
+                letter-spacing: -0.003em;
+            }
+            .sec-body p + p {
+                margin-top: 9px;
+            }
+            .sec-body p {
+                color: var(--slate);
+            }
+            p b {
+                color: var(--ink);
+                font-weight: 600;
+            }
+            .hl {
+                color: var(--accent-ink);
+                font-weight: 600;
+            }
+
+            .log,
+            .edu {
+                display: grid;
+                gap: 8px;
+            }
+            .entry,
+            .degree {
+                background: var(--surface);
+                border: 1px solid var(--line-2);
+                border-radius: 11px;
+                padding: 12px 14px;
+                transition:
+                    border-color 0.18s ease,
+                    box-shadow 0.18s ease,
+                    transform 0.18s ease;
+                break-inside: avoid;
+            }
+            .entry:hover,
+            .degree:hover {
+                border-color: var(--accent-line);
+                box-shadow: var(--sh-card);
+                transform: translateY(-2px);
+            }
+            .entry.now {
+                border-color: var(--accent-line);
+            }
+
+            .entry-top,
+            .degree-top {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 3px 16px;
+                align-items: baseline;
+            }
+            .when,
+            .degree-when {
+                font-family: var(--mono);
+                font-size: var(--t-meta);
+                color: var(--muted);
+                white-space: nowrap;
+                text-align: right;
+            }
+            .entry.now .when {
+                color: var(--accent);
+            }
+            .role,
+            .degree h4 {
+                font-size: var(--t-lg);
+                font-weight: 600;
+                color: var(--ink);
+                letter-spacing: -0.012em;
+                line-height: 1.3;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                flex-wrap: wrap;
+            }
+            .at,
+            .degree-sub {
+                color: var(--accent-ink);
+            }
+            .entry .role {
+                display: block;
+            }
+            .where {
+                font-size: var(--t-sm);
+                color: var(--muted);
+                margin-top: 2px;
+            }
+            .degree-sub {
+                font-size: var(--t-sm);
+                margin-top: 3px;
+            }
+
+            .duties {
+                list-style: none;
+                margin-top: 7px;
+                display: grid;
+                gap: 4px;
+            }
+            .duties li {
+                padding-left: 18px;
+                font-size: var(--t-sm);
+                color: var(--slate);
+                line-height: 1.4;
+            }
+            .duties li::before {
+                content: "";
+                display: inline-block;
+                margin: 0 11px 0 -16px;
+                vertical-align: 0.15em;
+                width: 5px;
+                height: 5px;
+                border-radius: 2px;
+                background: var(--accent);
+                transform: rotate(45deg);
+            }
+            .duties li b {
+                color: var(--ink);
+                font-weight: 600;
+            }
+
+            .degree p {
+                font-size: var(--t-sm);
+                color: var(--slate);
+                margin-top: 7px;
+                line-height: 1.45;
+            }
+
+            .langs {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                background: var(--surface);
+                border: 1px solid var(--line-2);
+                border-radius: 11px;
+                padding: 12px 14px;
+            }
+            .langs > div + div {
+                padding-left: 14px;
+                border-left: 1px solid var(--line);
+            }
+            .langs dt {
+                font-size: var(--t-lg);
+                font-weight: 600;
+                color: var(--ink);
+                letter-spacing: -0.012em;
+                line-height: 1.3;
+            }
+            .langs dd {
+                margin-top: 2px;
+                font-family: var(--mono);
+                font-size: var(--t-meta);
+                color: var(--accent-ink);
+            }
+            .summary-copy {
+                display: grid;
+                gap: 9px;
+            }
+            .summary-copy p {
+                color: var(--slate);
+            }
+
+            @media (max-width: 840px) {
+                .page {
+                    width: 100%;
+                    min-height: 0;
+                    padding: 9mm;
+                }
+                .name {
+                    font-size: 34px;
+                }
+            }
+
+            @media print {
+                * {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+                @page {
+                    size: A4;
+                    margin: 0;
+                }
+                html,
+                body {
+                    background: var(--paper);
+                    padding: 0;
+                }
+                .page {
+                    width: auto;
+                    min-height: 0;
+                    margin: 0;
+                    box-shadow: none;
+                    padding: 15mm 16mm;
+                    break-after: page;
+                }
+                .page:last-child {
+                    break-after: auto;
+                }
+                .entry:hover,
+                .degree:hover {
+                    transform: none;
+                    box-shadow: none;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="page">
+            <header class="hero">
+                <div class="wrap">
+                    <h1 class="name">João Melo</h1>
+                    <div class="role-line">Technical Product Owner <b>· Aptoide</b></div>
+                    <div class="hero-meta">
+                        <span
+                            ><svg viewBox="0 0 24 24">
+                                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                            Portugal</span
+                        >
+                        <a href="mailto:jm.melo26@gmail.com"
+                            ><svg viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <path d="m3 7 9 6 9-6"></path>
+                            </svg>
+                            jm.melo26@gmail.com</a
+                        >
+                        <a href="https://joaommmelo.github.io/" target="_blank" rel="noopener"
+                            ><svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path>
+                            </svg>
+                            joaommmelo.github.io</a
+                        >
+                        <a href="https://www.linkedin.com/in/joao-miguel-melo" target="_blank" rel="noopener"
+                            ><svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 13v4"></path>
+                            </svg>
+                            in/joao-miguel-melo</a
+                        >
+                    </div>
+                </div>
+            </header>
+
+            <section class="sec" id="summary">
+                <div class="wrap">
+                    <h2 class="sec-label">Summary</h2>
+                    <div class="sec-body">
+                        <div class="summary-copy">
+                            <p class="lead">
+                                Technical Product Owner leading product strategy and technical direction for <b>Aptoide Connect</b>, a global B2B platform enabling over
+                                <span class="hl">100,000 developers</span> to distribute and monetise apps across alternative mobile app stores.
+                            </p>
+                            <p class="lead">
+                                I joined Aptoide as a software engineer in 2018, helping build Connect from its early days before moving into technical leadership and full
+                                product ownership.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="experience">
+                <div class="wrap">
+                    <h2 class="sec-label">Experience</h2>
+                    <div class="sec-body">
+                        <div class="log">
+                            <div class="entry now">
+                                <div class="entry-top">
+                                    <h3 class="role">Technical Product Owner <span class="at">· Aptoide</span></h3>
+                                    <div class="when">May 2021 – Present</div>
+                                </div>
+                                <div class="where">Lisbon, Portugal</div>
+                                <ul class="duties">
+                                    <li><b>Product Strategy:</b> Define the roadmap and priorities for Aptoide Connect, which supports distribution across <span class="hl">10+ partner stores</span> and both Android and iOS. Priorities are shaped by business needs and opportunities, competitor activity and industry trends, as well as platform usage, service metrics and feedback from developers and partners.</li>
+                                    <li><b>Technical Direction:</b> Work closely with engineering on architecture, APIs, integrations and technical trade-offs, staying involved in the decisions that shape how the platform evolves.</li>
+                                    <li><b>Pricing Service (B2B &amp; B2C):</b> Lead product direction for Aptoide’s pricing service, enabling developers to manage in-app prices and ensuring accurate checkout pricing across markets, currencies and taxes. It reaches <span class="hl">200+ countries</span> and supports <span class="hl">45+ payment currencies</span>, processing <span class="hl">80M+ API requests daily</span> with a median response time below <span class="hl">20 ms</span> and <span class="hl">99.99% availability</span>. Also led its AI-assisted modernisation, using coding agents and automated parity tests to preserve existing behaviour through a zero-downtime transition while improving performance and security.</li>
+                                    <li><b>Business &amp; Partnerships:</b> Work with internal teams and distribution partners to understand their needs, explore opportunities and find solutions that work for both the business and the platform.</li>
+                                    <li><b>AI Adoption:</b> Help drive Aptoide’s AI-first shift, bringing AI tools and agents into our daily workflows and leading Connectoide, an AI-powered developer support agent, and the MCP Server, which enables developers to interact with their Connect accounts through AI assistants using existing authentication and access controls.</li>
+                                </ul>
+                            </div>
+
+                            <div class="entry">
+                                <div class="entry-top">
+                                    <h3 class="role">Software Engineer <span class="at">· Aptoide</span></h3>
+                                    <div class="when">Sep 2018 – May 2021</div>
+                                </div>
+                                <div class="where">Lisbon, Portugal</div>
+                                <ul class="duties">
+                                    <li>Developed Angular web applications and backend services for Aptoide Connect (then Catappult), using Node.js, Express, PHP, PostgreSQL, Redis and REST APIs.</li>
+                                    <li>Gradually took on broader technical responsibilities, including technical decisions, code quality and supporting other developers.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="page">
+            <section class="sec" id="experience-cont">
+                <div class="wrap">
+                    <h2 class="sec-label">Experience <span class="cont">/ continued</span></h2>
+                    <div class="sec-body">
+                        <div class="log">
+                            <div class="entry">
+                                <div class="entry-top">
+                                    <h3 class="role">Software Engineer <span class="at">· INCA Digital</span></h3>
+                                    <div class="when">Feb 2016 – Sep 2018</div>
+                                </div>
+                                <div class="where">Cambridge, UK</div>
+                                <ul class="duties">
+                                    <li>Worked on Inca Connect, developing Angular applications, REST APIs using ASP.NET Core and WPF/.NET desktop tools.</li>
+                                </ul>
+                            </div>
+
+                            <div class="entry">
+                                <div class="entry-top">
+                                    <h3 class="role">Software Engineer <span class="at">· ARKCLS</span></h3>
+                                    <div class="when">Oct 2012 – Feb 2016</div>
+                                </div>
+                                <div class="where">Bedford, UK</div>
+                                <ul class="duties">
+                                    <li>Developed web and cross-platform desktop applications for geoscience data analysis, working with C++, Java and JavaScript.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="education">
+                <div class="wrap">
+                    <h2 class="sec-label">Education</h2>
+                    <div class="sec-body">
+                        <div class="edu">
+                            <article class="degree">
+                                <div class="degree-top">
+                                    <h4>MSc in Information and Telecommunications Technologies</h4>
+                                    <div class="degree-when">2011 – 2012</div>
+                                </div>
+                                <div class="degree-sub">Technical University of Cartagena, Spain</div>
+                                <p>
+                                    Final grade: <span class="hl">9/10</span>. Master’s thesis (<span class="hl">10/10</span>): Developed Linux applications in C++ and Java for autonomous mobile robot
+                                    navigation.
+                                </p>
+                            </article>
+                            <article class="degree">
+                                <div class="degree-top">
+                                    <h4>Erasmus Exchange · Electrical and Computer Engineering</h4>
+                                    <div class="degree-when">2010 – 2011</div>
+                                </div>
+                                <div class="degree-sub">Tampere University of Technology, Finland</div>
+                                <p>Completed coursework in object-oriented programming, signal processing, control systems and telecommunications.</p>
+                            </article>
+                            <article class="degree">
+                                <div class="degree-top">
+                                    <h4>Bachelor’s Degree in Electrical and Computer Engineering</h4>
+                                    <div class="degree-when">2006 – 2010</div>
+                                </div>
+                                <div class="degree-sub">Universidade Nova de Lisboa, Portugal</div>
+                                <p>Completed the first cycle of the Integrated Master’s programme with a final grade of <span class="hl">14/20</span>.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="languages">
+                <div class="wrap">
+                    <h2 class="sec-label">Languages</h2>
+                    <div class="sec-body">
+                        <dl class="langs">
+                            <div><dt>Portuguese</dt><dd>Native</dd></div>
+                            <div><dt>English</dt><dd>Fluent</dd></div>
+                            <div><dt>Spanish</dt><dd>Fluent</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>
